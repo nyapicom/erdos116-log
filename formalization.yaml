@@ -1,0 +1,176 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Logarithmic area lower bound for polynomial lemniscates (Erdős Problem 116, variants.log)"
+  description: >-
+    A formal proof in Lean 4 + Mathlib of the logarithmic area lower bound for
+    polynomial lemniscates in the form stated as Erdos116.erdos_116.variants.log
+    in google-deepmind/formal-conjectures: there exists c > 0 such that for
+    every integer n >= 2 and every z : Fin n -> C with ||z i|| <= 1 for all i,
+    the lemniscate {w : C | ||prod i, (w - z i)|| < 1} has Lebesgue area at
+    least c / log n.
+  authors:
+    - "nyapicom"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "nyapicom"
+
+classification:
+  arxiv: ["math.CV"]
+  msc2020: ["30C15", "30C10"]
+
+sources:
+  - title: "On the area of polynomial lemniscates"
+    authors:
+      - "Manjunath Krishnapur"
+      - "Erik Lundberg"
+      - "Koushik Ramachandran"
+    type: "preprint"
+    id: "arXiv:2503.18270"
+    location: "https://arxiv.org/abs/2503.18270"
+    relationship: "formalizes"
+    note: >-
+      Krishnapur, Lundberg, and Ramachandran proved the c / log n area lower
+      bound for monic polynomials of degree n >= 2 with all zeros in the
+      closed unit disk. The formalization follows their zero-pushing reduction
+      (Lemma 15) with explicit parameters epsilon = 1/2 and L = 5 (Blaschke-
+      rotated 5th roots of unity for inner zeros, radial pushing for outer
+      zeros) and their circle-polynomial holomorphic logarithm and 2m-root
+      argument oscillation bound (Section 6.1 / Remark 10), yielding the
+      explicit witness c = 1 / 12800 while bypassing equidistribution, the
+      descent principle, and the matching upper bound.
+    author_endorsement: "not-contacted"
+  - title: "Sign and area in nodal geometry of Laplace eigenfunctions"
+    authors:
+      - "Fedor Nazarov"
+      - "Leonid Polterovich"
+      - "Mikhail Sodin"
+    type: "article"
+    id: "arXiv:math/0402412"
+    location: "Amer. J. Math. 127 (2005), 1055–1088 (https://arxiv.org/abs/math/0402412)"
+    relationship: "background"
+    note: >-
+      Section 2 (Lemma 2.6 and Theorem 2.3) provides the harmonic-measure /
+      positive-real-part area lower bound 1 / (100 * k) from argument
+      oscillation at most 2 * pi * 2^k, formalized self-containedly here via
+      holomorphic factorization, the Argument Principle, Cauchy imaginary-part
+      gradient estimates, 2D radial rearrangement, and a continuous weight
+      rho(t) = max(cos t, 0) with 1D FTC (constants c_3 = 1/25, c_2 = 1/100).
+      Nazarov–Polterovich–Sodin's Lemma 2.4 (conformal distortion / Fourier) is
+      bypassed using the degree-2m polynomial zero count on the unit circle.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #116"
+    type: "web page"
+    location: "https://www.erdosproblems.com/116"
+    relationship: "background"
+  - title: "formal-conjectures: Erdős Problem 116 (Erdos116.erdos_116.variants.log)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/116.lean"
+    relationship: "background"
+    note: >-
+      Source of the formal statement Erdos116.erdos_116.variants.log, restated
+      directly over Mathlib in Challenge.lean.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: >-
+      This development uses the Lean statement Erdos116.erdos_116.variants.log
+      and supplies a self-contained Mathlib proof of the statement.
+
+status:
+  scope: >-
+    The advertised statement ∃ c : ℝ, 0 < c ∧ ∀ n : ℕ, 2 ≤ n →
+    ∀ z : Fin n → ℂ, (∀ i, ‖z i‖ ≤ 1) →
+    ENNReal.ofReal (c / Real.log n) ≤ volume {w : ℂ | ‖∏ i, (w - z i)‖ < 1}
+    is proved in full (with explicit witness c = 1 / 12800), as stated in
+    Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Antigravity CLI with the Aquifer MCP server (search over stored Lean
+        results and Mathlib, elaboration feedback against Lean 4 v4.36.0 +
+        Mathlib, final standalone compile and axiom audit).
+      cost:
+        wall_time: "roughly 1.5 hours across planning, proving, memo extraction, verification, and packaging on 2026-12-19"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The human maintainer set the working method and the target-selection
+        rule and gave no mathematical guidance. Following the rule (the next
+        research-solved statement of formal-conjectures' Erdős problems with
+        no linked formal proof), the agent chose the target, planned the
+        streamlined KLR25 + NPS05 proof skeleton, coordinated subagents, ran
+        final verification, and supervised submission packaging.
+    - method: "agent"
+      models: ["Gemini Flash"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Subagent in Antigravity CLI used to read KLR25 and NPS05, write the
+        Lean proofs for Sections 1–4, extract the 5 reusable complex-analysis
+        and 2D potential-estimate lemmas into Aquifer's memo library (packaged
+        here in Erdos116Log/ComplexAnalysis.lean), package the submission
+        repository, and perform the pre-submission review.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+  spend_usd: "subscription-based"
+  notes: >-
+    Produced while dogfooding Aquifer, a store of Lean-verified results for AI
+    provers. Five general complex-analysis and potential-theoretic lemmas were
+    extracted into Aquifer's memo library and packaged here in
+    Erdos116Log/ComplexAnalysis.lean; this repository is self-contained and
+    depends on Mathlib only. Basis for the human author credit: nyapicom
+    designed and directs Aquifer, the tool the agents used, designed and
+    directed the working method under which the proof was produced
+    (target-selection rule, the plan / check / subagent loop, paper-reading and
+    packaging subagents, verification and review before submission), and decided
+    to submit the result. nyapicom did not plan the proof or write the Lean
+    code; the proof planning, all Lean code, and its checking are the agents'.
+
+fidelity:
+  divergences: >-
+    None known in the statement, which matches Erdos116.erdos_116.variants.log
+    in formal-conjectures by rfl. Compared to the full proof in KLR25
+    (arXiv:2503.18270), the formalization takes a streamlined route: fixing
+    epsilon = 1/2 and L = 5 in zero-pushing, bounding Re(f) zeros on the unit
+    circle directly via a degree-<=2m complex polynomial to avoid NPS05 Lemma 2.4,
+    and replacing NPS05's transverse-arc decomposition with the continuous
+    weight rho(t) = max(cos t, 0) and 1D FTC, giving explicit constants
+    c_3 = 1/25 (annulus area), c_2 = 1/100 (disk oscillation bound), and
+    c = 1/12800 in the final theorem.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement in Challenge.lean was checked against formal-conjectures in
+    Lean: elaborated next to FormalConjectures.ErdosProblems.«116», its
+    proposition equals type_of% @Erdos116.erdos_116.variants.log by rfl. This
+    check was done outside this repository, in the formal-conjectures
+    environment; Comparator checks Challenge.lean against Solution.lean. No
+    human mathematical review of the proof has been done; Lean's kernel checks
+    it.
+
+alignment:
+  namespace: "Erdos116Log"
+  statements:
+    - source: "Krishnapur, Lundberg, and Ramachandran (2025), arXiv:2503.18270 (Erdős Problem 116, variants.log)"
+      lean: "Erdos116Log.erdos_116_log"
+      module: "Challenge"
+      status: "proved"
+      note: "Same statement as Erdos116.erdos_116.variants.log in formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement;
+  PalomarTemplate for the repository layout and checks.
