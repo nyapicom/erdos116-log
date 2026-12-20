@@ -35,7 +35,7 @@ restated directly over Mathlib in `Challenge.lean`.
 
 We prove the theorem with the explicit witness `c = 1 / 12800` for all `n ≥ 2`, combining a
 streamlined version of Krishnapur–Lundberg–Ramachandran [KLR25] (arXiv:2503.18270) with a
-self-contained formalization of Nazarov–Polterovich–Sodin [NPS05] (arXiv:math/0402412, §2).
+self-contained adaptation of Nazarov–Polterovich–Sodin [NPS05] (arXiv:math/0402412, §2).
 
 1. **Zero-pushing to the unit circle (`blaschke_push_inner`, `zero_push_to_circle`, `radial_push_outer`).**
    Fix `ε = 1 / 2` and `L = 5` (setting `m = 5 * n`).
@@ -96,7 +96,8 @@ self-contained formalization of Nazarov–Polterovich–Sodin [NPS05] (arXiv:mat
 - **Gemini Flash** (Google), as subagents in Antigravity CLI, read KLR25 and NPS05, wrote the
   Lean proofs of Sections 1–4, extracted the five reusable lemmas into Aquifer's memo library
   (`Erdos116Log/ComplexAnalysis.lean`), packaged this repository, and performed the pre-submission
-  review.
+  review (auditing `Challenge.lean`, `README.md`, `formalization.yaml`, and module docstrings
+  against the Lean proof).
 
 See `formalization.yaml` for details. No human has reviewed the proof mathematically; Lean's
 kernel checks it, and Comparator checks that the solution proves exactly the statement of

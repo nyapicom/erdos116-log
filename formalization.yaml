@@ -49,16 +49,18 @@ sources:
     type: "article"
     id: "arXiv:math/0402412"
     location: "Amer. J. Math. 127 (2005), 1055–1088 (https://arxiv.org/abs/math/0402412)"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
-      Section 2 (Lemma 2.6 and Theorem 2.3) provides the harmonic-measure /
-      positive-real-part area lower bound 1 / (100 * k) from argument
-      oscillation at most 2 * pi * 2^k, formalized self-containedly here via
-      holomorphic factorization, the Argument Principle, Cauchy imaginary-part
-      gradient estimates, 2D radial rearrangement, and a continuous weight
-      rho(t) = max(cos t, 0) with 1D FTC (constants c_3 = 1/25, c_2 = 1/100).
-      Nazarov–Polterovich–Sodin's Lemma 2.4 (conformal distortion / Fourier) is
-      bypassed using the degree-2m polynomial zero count on the unit circle.
+      Adapts Section 2 (Lemma 2.6 and Theorem 2.3), which yields the
+      positive-real-part area lower bound from argument oscillation at most
+      2 * pi * 2^k, formalized self-containedly here via holomorphic
+      factorization, the Argument Principle, Cauchy imaginary-part gradient
+      estimates, and 2D radial rearrangement. Two parts of the paper's
+      argument are changed: Lemma 2.4 (conformal distortion / Fourier) is
+      bypassed using the degree-<=2m complex polynomial zero count on the unit
+      circle, and the transverse-arc decomposition is replaced with the
+      continuous weight rho(t) = max(cos t, 0) and 1D FTC, giving explicit
+      constants c_3 = 1/25 and c_2 = 1/100.
     author_endorsement: "not-contacted"
   - title: "Erdős Problem #116"
     type: "web page"
@@ -150,17 +152,20 @@ fidelity:
     c = 1/12800 in the final theorem.
 
 review:
-  status: "self-assessed"
+  status: "agent-reviewed"
   reviewers:
-    - "none"
+    - "Gemini Flash (Google; Antigravity CLI read-only pre-submission review subagent)"
   notes: >-
-    The statement in Challenge.lean was checked against formal-conjectures in
-    Lean: elaborated next to FormalConjectures.ErdosProblems.«116», its
-    proposition equals type_of% @Erdos116.erdos_116.variants.log by rfl. This
-    check was done outside this repository, in the formal-conjectures
-    environment; Comparator checks Challenge.lean against Solution.lean. No
-    human mathematical review of the proof has been done; Lean's kernel checks
-    it.
+    Pre-submission audit performed by a read-only Gemini Flash subagent in
+    Antigravity CLI, comparing Challenge.lean, README.md, formalization.yaml,
+    and module docstrings against the Lean proof files to check statement-scope
+    wording, proof-outline accuracy, unused hypotheses, and metadata
+    consistency. This prose and metadata audit is separate from mechanical
+    verification: Lean's kernel verifies the proof with standard axioms only,
+    Comparator checks Challenge.lean against Solution.lean, and outside this
+    repository in the formal-conjectures environment the proposition in
+    Challenge.lean was checked to equal type_of% @Erdos116.erdos_116.variants.log
+    by rfl. No human mathematical review of the proof has taken place.
 
 alignment:
   namespace: "Erdos116Log"
